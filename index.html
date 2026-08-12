@@ -1,0 +1,1705 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>القرآن والأذكار</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+    font-family:Tahoma,Arial,sans-serif;
+}
+
+body{
+    background:#031c17;
+    color:#fff;
+    min-height:100vh;
+}
+
+button,
+input{
+    font-family:inherit;
+}
+
+button{
+    cursor:pointer;
+}
+
+.hidden{
+    display:none!important;
+}
+
+/* ================= HEADER ================= */
+
+header{
+    background:#064b3b;
+    padding:25px 15px;
+    text-align:center;
+    border-bottom:1px solid #176653;
+}
+
+header h1{
+    font-size:27px;
+    color:#e8d28a;
+}
+
+header p{
+    margin-top:9px;
+    color:#a9c9bd;
+    font-size:14px;
+}
+
+/* ================= CONTAINER ================= */
+
+.container{
+    width:92%;
+    max-width:720px;
+    margin:25px auto;
+}
+
+/* ================= HOME ================= */
+
+.home-buttons{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+    margin-top:35px;
+}
+
+.main-card{
+    background:#062c24;
+    border:1px solid #154d40;
+    border-radius:22px;
+    padding:28px 20px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.main-card:active{
+    transform:scale(.97);
+}
+
+.main-card h2{
+    color:#e8d28a;
+    font-size:24px;
+    margin-bottom:10px;
+}
+
+.main-card p{
+    color:#a9c9bd;
+    line-height:1.8;
+}
+
+/* ================= PAGE TITLE ================= */
+
+.page-head{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.page-head h1{
+    flex:1;
+}
+
+.back-btn{
+    border:0;
+    background:#174c40;
+    color:#fff;
+    padding:10px 15px;
+    border-radius:12px;
+}
+
+/* ================= SURAHS ================= */
+
+.surah-list{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.surah{
+    background:#062c24;
+    border:1px solid #154d40;
+    border-radius:16px;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:15px;
+    cursor:pointer;
+    user-select:none;
+}
+
+.surah:active{
+    transform:scale(.98);
+}
+
+.surah-number{
+    width:45px;
+    height:45px;
+    min-width:45px;
+    border-radius:50%;
+    background:#b89b45;
+    color:#071d18;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+}
+
+.surah-name{
+    color:#e8d28a;
+    font-size:19px;
+}
+
+.surah-info{
+    color:#9dbdb2;
+    margin-top:5px;
+    font-size:13px;
+}
+
+/* ================= READER ================= */
+
+.reader{
+    background:#06261f;
+    border-radius:20px;
+    padding:25px 18px;
+    border:1px solid #174c40;
+}
+
+.reader-title{
+    text-align:center;
+    color:#e8d28a;
+    font-size:27px;
+    margin-bottom:25px;
+}
+
+.basmala{
+    text-align:center;
+    color:#e8d28a;
+    font-size:20px;
+    line-height:2.2;
+    margin-bottom:25px;
+}
+
+.ayah{
+    font-family:"Amiri",Tahoma,serif;
+    font-size:23px;
+    line-height:2.5;
+    color:#f1ead4;
+    margin-bottom:18px;
+    text-align:right;
+}
+
+/* ================= FATIHA SECRET AREA ================= */
+
+.fatiha-secret-area{
+    margin-top:28px;
+    padding:18px;
+    border-radius:18px;
+    border:1px solid #315f52;
+    background:#092f27;
+
+    /*
+      مهم للموبايل:
+      منع المتصفح من تفسير الضغط كـ scroll/zoom
+    */
+    touch-action:none;
+    user-select:none;
+    -webkit-user-select:none;
+    -webkit-touch-callout:none;
+
+    text-align:center;
+}
+
+.fatiha-secret-title{
+    color:#e8d28a;
+    font-size:16px;
+    margin-bottom:8px;
+}
+
+.fatiha-secret-subtitle{
+    color:#9dbdb2;
+    font-size:13px;
+    margin-bottom:14px;
+}
+
+.progress-bg{
+    width:100%;
+    height:8px;
+    background:#173d35;
+    border-radius:20px;
+    overflow:hidden;
+}
+
+.progress{
+    width:0%;
+    height:100%;
+    background:#d5b961;
+}
+
+/* ================= MODAL ================= */
+
+.modal{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.82);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    z-index:9999;
+}
+
+.modal-box{
+    width:100%;
+    max-width:390px;
+    background:#092c25;
+    border:1px solid #376b5d;
+    border-radius:22px;
+    padding:28px 20px;
+    text-align:center;
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+}
+
+.modal-icon{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.modal-box h2{
+    color:#e8d28a;
+    margin-bottom:10px;
+}
+
+.modal-box p{
+    color:#a9c9bd;
+    margin-bottom:20px;
+}
+
+.input{
+    width:100%;
+    padding:15px;
+    border-radius:13px;
+    border:1px solid #416f63;
+    background:#031c17;
+    color:#fff;
+    outline:none;
+    text-align:center;
+    font-size:20px;
+    letter-spacing:5px;
+}
+
+.modal-buttons{
+    display:flex;
+    gap:10px;
+    margin-top:15px;
+}
+
+.modal-buttons button{
+    flex:1;
+    padding:13px;
+    border:0;
+    border-radius:12px;
+}
+
+.enter-btn{
+    background:#c6aa57;
+    color:#071d18;
+    font-weight:bold;
+}
+
+.cancel-btn{
+    background:#173d35;
+    color:#fff;
+}
+
+.error{
+    color:#ff8585;
+    margin-top:12px;
+    font-size:14px;
+    min-height:18px;
+}
+
+/* ================= CHAT ================= */
+
+.chat-page{
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+.chat-header{
+    background:#064b3b;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    position:sticky;
+    top:0;
+    z-index:20;
+    border-bottom:1px solid #176653;
+}
+
+.chat-header h2{
+    color:#e8d28a;
+    flex:1;
+    text-align:center;
+}
+
+.messages{
+    flex:1;
+    overflow-y:auto;
+    padding:20px 15px 95px;
+}
+
+.reminder{
+    text-align:center;
+    color:#d5b961;
+    margin:15px 0 28px;
+}
+
+.message{
+    max-width:82%;
+    padding:12px 15px;
+    border-radius:16px;
+    margin-bottom:12px;
+    line-height:1.7;
+    word-wrap:break-word;
+}
+
+.message.me{
+    margin-right:auto;
+    background:#315d4f;
+}
+
+.message.other{
+    margin-left:auto;
+    background:#102e27;
+    border:1px solid #1c4c40;
+}
+
+.message-name{
+    font-size:12px;
+    color:#d5b961;
+    margin-bottom:4px;
+}
+
+.message-time{
+    display:block;
+    color:#8ca9a0;
+    font-size:10px;
+    margin-top:5px;
+}
+
+.chat-input-area{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    background:#071e19;
+    border-top:1px solid #163d34;
+    padding:10px;
+    display:flex;
+    gap:8px;
+    z-index:30;
+}
+
+.chat-input{
+    flex:1;
+    background:#0b2b24;
+    border:1px solid #28574b;
+    color:#fff;
+    border-radius:15px;
+    padding:13px;
+    outline:none;
+}
+
+.send-btn{
+    width:75px;
+    border:0;
+    border-radius:15px;
+    background:#c6aa57;
+    color:#071d18;
+    font-weight:bold;
+}
+
+.loading{
+    text-align:center;
+    padding:40px;
+    color:#b6cbc3;
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<div id="homePage">
+
+<header>
+    <h1>📖 القرآن والأذكار 🤲</h1>
+    <p>اقرأ واذكر الله في كل وقت</p>
+</header>
+
+<div class="container">
+
+    <div class="home-buttons">
+
+        <div class="main-card" id="quranButton">
+
+            <h2>📖 القرآن الكريم</h2>
+
+            <p>
+                تصفح سور القرآن الكريم واقرأ كتاب الله.
+            </p>
+
+        </div>
+
+
+        <div class="main-card" id="azkarButton">
+
+            <h2>🤲 الأذكار</h2>
+
+            <p>
+                أذكار الصباح والمساء والأذكار اليومية.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     QURAN
+===================================================== -->
+
+<div id="quranPage" class="hidden">
+
+<header>
+
+    <div class="container page-head">
+
+        <button class="back-btn" id="quranBack">
+            رجوع
+        </button>
+
+        <h1>📖 سور القرآن الكريم</h1>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <div id="surahList" class="surah-list">
+
+        <div class="loading">
+            جاري تحميل السور...
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     READER
+===================================================== -->
+
+<div id="readerPage" class="hidden">
+
+<header>
+
+    <div class="container page-head">
+
+        <button class="back-btn" id="readerBack">
+            رجوع
+        </button>
+
+        <h1 id="readerTitle">
+            السورة
+        </h1>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <div class="reader">
+
+        <div id="readerContent"></div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     AZKAR
+===================================================== -->
+
+<div id="azkarPage" class="hidden">
+
+<header>
+
+    <div class="container page-head">
+
+        <button class="back-btn" id="azkarBack">
+            رجوع
+        </button>
+
+        <h1>🤲 الأذكار</h1>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <div class="main-card">
+
+        <h2>🌅 أذكار الصباح</h2>
+
+        <p>
+            سبحان الله وبحمده، سبحان الله العظيم.
+        </p>
+
+    </div>
+
+    <br>
+
+    <div class="main-card">
+
+        <h2>🌙 أذكار المساء</h2>
+
+        <p>
+            أذكار المساء اليومية.
+        </p>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     PASSWORD MODAL
+===================================================== -->
+
+<div id="pinModal" class="modal hidden">
+
+    <div class="modal-box">
+
+        <div class="modal-icon">
+            🔐
+        </div>
+
+        <h2>
+            القسم الخاص
+        </h2>
+
+        <p>
+            أدخل الرقم السري لفتح المحادثة
+        </p>
+
+        <input
+            id="pinInput"
+            class="input"
+            type="password"
+            inputmode="numeric"
+            maxlength="6"
+            autocomplete="off"
+            placeholder="••••••"
+        >
+
+        <div id="pinError" class="error"></div>
+
+        <div class="modal-buttons">
+
+            <button
+                id="pinEnter"
+                class="enter-btn">
+                دخول
+            </button>
+
+            <button
+                id="pinCancel"
+                class="cancel-btn">
+                إلغاء
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CHAT
+===================================================== -->
+
+<div id="chatPage" class="hidden chat-page">
+
+    <div class="chat-header">
+
+        <button
+            class="back-btn"
+            id="chatBack">
+            رجوع
+        </button>
+
+        <h2>
+            💬 المحادثة
+        </h2>
+
+    </div>
+
+
+    <div
+        id="messages"
+        class="messages">
+
+        <!-- سيتم تعبئته بالجافاسكريبت -->
+
+    </div>
+
+
+    <div class="chat-input-area">
+
+        <input
+            id="messageInput"
+            class="chat-input"
+            placeholder="اكتب رسالتك..."
+            autocomplete="off"
+        >
+
+        <button
+            id="sendButton"
+            class="send-btn">
+            إرسال
+        </button>
+
+    </div>
+
+</div>
+
+
+<script type="module">
+
+/* =====================================================
+   FIREBASE
+===================================================== */
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-app.js";
+
+import {
+    getAuth,
+    signInAnonymously,
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-auth.js";
+
+import {
+    getDatabase,
+    ref,
+    push,
+    onValue,
+    serverTimestamp,
+    query,
+    orderByChild,
+    limitToLast
+} from "https://www.gstatic.com/firebasejs/12.16.0/firebase-database.js";
+
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCbBV7pqIVTLKjuIshWSIw2r6-_MQJp1D0",
+    authDomain: "the-quran-9686a.firebaseapp.com",
+    databaseURL: "https://the-quran-9686a-default-rtdb.firebaseio.com",
+    projectId: "the-quran-9686a",
+    storageBucket: "the-quran-9686a.firebasestorage.app",
+    messagingSenderId: "755712606258",
+    appId: "1:755712606258:web:9df9632748f9b5d17bbc2b",
+    measurementId: "G-SJT6W3H7PY"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getDatabase(app);
+
+let currentUser = null;
+
+/* =====================================================
+   AUTH
+===================================================== */
+
+// محاولة تسجيل الدخول المجهول
+signInAnonymously(auth)
+.then(() => {
+    console.log("✅ Anonymous auth started");
+})
+.catch(error => {
+    console.error("❌ Auth error:", error.code, error.message);
+    // عرض الخطأ في الشات لو كان مفتوح
+    const box = document.getElementById('messages');
+    if (box && box.innerHTML.includes('جاري الاتصال')) {
+        box.innerHTML = `
+            <div class="reminder" style="color:#ff8585; background:#1a0a0a; padding:15px; border-radius:12px;">
+                ❌ خطأ في المصادقة: ${error.message}
+                <br><br>
+                تأكد من تفعيل "Anonymous Auth" في Firebase Console
+            </div>
+        `;
+    }
+});
+
+// مراقبة حالة المستخدم
+onAuthStateChanged(auth, user => {
+    if (user) {
+        currentUser = user;
+        console.log("✅ Firebase connected:", user.uid);
+        // لو الشات مفتوح، نحدث الرسائل
+        const box = document.getElementById('messages');
+        if (box && box.innerHTML.includes('جاري الاتصال')) {
+            listenMessages();
+        }
+    } else {
+        console.log("⚠️ No user logged in");
+    }
+});
+
+/* =====================================================
+   PAGE SYSTEM
+===================================================== */
+
+const pages = [
+    document.getElementById("homePage"),
+    document.getElementById("quranPage"),
+    document.getElementById("readerPage"),
+    document.getElementById("azkarPage"),
+    document.getElementById("chatPage")
+];
+
+function showPage(page){
+    pages.forEach(p => p.classList.add("hidden"));
+    page.classList.remove("hidden");
+    window.scrollTo(0,0);
+}
+
+/* =====================================================
+   HOME
+===================================================== */
+
+document.getElementById("quranButton").addEventListener("click", () => {
+    showPage(document.getElementById("quranPage"));
+    loadSurahs();
+});
+
+document.getElementById("azkarButton").addEventListener("click", () => {
+    showPage(document.getElementById("azkarPage"));
+});
+
+/* =====================================================
+   BACK
+===================================================== */
+
+document.getElementById("quranBack").addEventListener("click", () => {
+    showPage(document.getElementById("homePage"));
+});
+
+document.getElementById("readerBack").addEventListener("click", () => {
+    showPage(document.getElementById("quranPage"));
+});
+
+document.getElementById("azkarBack").addEventListener("click", () => {
+    showPage(document.getElementById("homePage"));
+});
+
+document.getElementById("chatBack").addEventListener("click", () => {
+    showPage(document.getElementById("homePage"));
+});
+
+/* =====================================================
+   LOAD SURAHS
+===================================================== */
+
+async function loadSurahs(){
+    const list = document.getElementById("surahList");
+    list.innerHTML = `<div class="loading">جاري تحميل السور...</div>`;
+
+    try{
+        const response = await fetch("https://api.alquran.cloud/v1/surah");
+        const result = await response.json();
+
+        if(!result.data || !Array.isArray(result.data)){
+            throw new Error("API Error");
+        }
+
+        list.innerHTML = "";
+
+        result.data.forEach(surah => {
+            const item = document.createElement("div");
+            item.className = "surah";
+            item.innerHTML = `
+                <div class="surah-number">${surah.number}</div>
+                <div>
+                    <div class="surah-name">${surah.name}</div>
+                    <div class="surah-info">${surah.numberOfAyahs} آية</div>
+                </div>
+            `;
+            item.addEventListener("click", () => {
+                openSurah(surah.number, surah.name);
+            });
+            list.appendChild(item);
+        });
+
+    } catch(error){
+        console.error(error);
+        list.innerHTML = `
+            <div class="loading">
+                ❌ تعذر تحميل السور
+                <br><br>
+                تأكد من اتصال الإنترنت
+            </div>
+        `;
+    }
+}
+
+/* =====================================================
+   OPEN SURAH
+===================================================== */
+
+async function openSurah(number, name){
+    showPage(document.getElementById("readerPage"));
+    document.getElementById("readerTitle").textContent = name;
+
+    const content = document.getElementById("readerContent");
+    content.innerHTML = `<div class="loading">جاري تحميل السورة...</div>`;
+
+    try{
+        const response = await fetch(`https://api.alquran.cloud/v1/surah/${number}/quran-uthmani`);
+        const result = await response.json();
+
+        if(!result.data){
+            throw new Error("Surah API Error");
+        }
+
+        const surah = result.data;
+        content.innerHTML = "";
+
+        // البسملة
+        if(number !== 9){
+            const basmala = document.createElement("div");
+            basmala.className = "basmala";
+            basmala.textContent = "بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
+            content.appendChild(basmala);
+        }
+
+        // الفاتحة (مع الضغط المطول)
+        if(number === 1){
+            renderFatiha(surah, content);
+        } else {
+            surah.ayahs.forEach(ayah => {
+                const div = document.createElement("div");
+                div.className = "ayah";
+                div.textContent = ayah.text;
+                content.appendChild(div);
+            });
+        }
+
+    } catch(error){
+        console.error(error);
+        content.innerHTML = `<div class="loading">❌ تعذر تحميل السورة</div>`;
+    }
+}
+
+/* =====================================================
+   RENDER FATIHA
+===================================================== */
+
+function renderFatiha(surah, container){
+    // نص الفاتحة
+    const fatihaText = document.createElement("div");
+    fatihaText.id = "fatihaText";
+
+    surah.ayahs.forEach(ayah => {
+        const div = document.createElement("div");
+        div.className = "ayah";
+        div.textContent = ayah.text;
+        fatihaText.appendChild(div);
+    });
+
+    container.appendChild(fatihaText);
+
+    // منطقة الضغط المطول
+    const secretArea = document.createElement("div");
+    secretArea.className = "fatiha-secret-area";
+    secretArea.innerHTML = `
+        <div class="fatiha-secret-title">🔐 اضغط مطولًا لمدة 10 ثواني</div>
+        <div class="fatiha-secret-subtitle">استمر في الضغط لفتح القسم الخاص</div>
+        <div class="progress-bg">
+            <div class="progress" id="fatihaProgress"></div>
+        </div>
+    `;
+    container.appendChild(secretArea);
+
+    // ===== LONG PRESS =====
+    let timer = null;
+    let progressTimer = null;
+    let startTime = 0;
+    let isHolding = false;
+    let triggered = false;
+
+    function startPress(event){
+        event.preventDefault();
+        if(isHolding) return;
+
+        isHolding = true;
+        triggered = false;
+        startTime = Date.now();
+
+        const progress = secretArea.querySelector("#fatihaProgress");
+        progress.style.width = "0%";
+
+        timer = setTimeout(() => {
+            if(!isHolding) return;
+            triggered = true;
+            isHolding = false;
+            clearInterval(progressTimer);
+            progress.style.width = "100%";
+            openPasswordModal();
+        }, 10000);
+
+        progressTimer = setInterval(() => {
+            if(!isHolding) return;
+            const elapsed = Date.now() - startTime;
+            let percent = (elapsed / 10000) * 100;
+            if(percent > 100) percent = 100;
+            progress.style.width = percent + "%";
+        }, 50);
+    }
+
+    function endPress(){
+        if(triggered) return;
+        if(!isHolding) return;
+        isHolding = false;
+        clearTimeout(timer);
+        clearInterval(progressTimer);
+        const progress = secretArea.querySelector("#fatihaProgress");
+        progress.style.width = "0%";
+    }
+
+    // أحداث اللمس للموبايل
+    secretArea.addEventListener("touchstart", startPress, { passive: false });
+    secretArea.addEventListener("touchend", endPress, { passive: false });
+    secretArea.addEventListener("touchcancel", endPress, { passive: false });
+
+    // أحداث الماوس للكمبيوتر
+    secretArea.addEventListener("mousedown", startPress);
+    secretArea.addEventListener("mouseup", endPress);
+    secretArea.addEventListener("mouseleave", endPress);
+}
+
+/* =====================================================
+   PASSWORD MODAL
+===================================================== */
+
+function openPasswordModal(){
+    const modal = document.getElementById("pinModal");
+    modal.classList.remove("hidden");
+
+    const input = document.getElementById("pinInput");
+    input.value = "";
+    document.getElementById("pinError").textContent = "";
+
+    setTimeout(() => input.focus(), 250);
+}
+
+document.getElementById("pinCancel").addEventListener("click", () => {
+    document.getElementById("pinModal").classList.add("hidden");
+});
+
+document.getElementById("pinEnter").addEventListener("click", checkPassword);
+
+document.getElementById("pinInput").addEventListener("keydown", event => {
+    if(event.key === "Enter"){
+        checkPassword();
+    }
+});
+
+function checkPassword(){
+    const input = document.getElementById("pinInput");
+    const pin = input.value.trim();
+
+    if(pin === "222009"){
+        document.getElementById("pinModal").classList.add("hidden");
+        openChat();
+    } else {
+        document.getElementById("pinError").textContent = "❌ الرقم السري غير صحيح";
+        input.value = "";
+        input.focus();
+    }
+}
+
+/* =====================================================
+   CHAT
+===================================================== */
+
+let stopMessages = null;
+
+function openChat(){
+    // لو المستخدم متصل بالفعل
+    if(currentUser){
+        showPage(document.getElementById("chatPage"));
+        listenMessages();
+        return;
+    }
+
+    // غير متصل: نعرض رسالة انتظار
+    const box = document.getElementById("messages");
+    box.innerHTML = `
+        <div class="reminder" style="background:#064b3b; padding:12px; border-radius:12px; border:1px solid #176653;">
+            ⏳ جاري الاتصال بـ Firebase...
+        </div>
+    `;
+    showPage(document.getElementById("chatPage"));
+
+    // ننتظر اتصال المستخدم
+    const waitInterval = setInterval(() => {
+        if(currentUser){
+            clearInterval(waitInterval);
+            listenMessages();
+        }
+    }, 200);
+
+    // مهلة 5 ثواني
+    setTimeout(() => {
+        clearInterval(waitInterval);
+        if(!currentUser){
+            const box = document.getElementById("messages");
+            box.innerHTML = `
+                <div class="reminder" style="color:#ff8585; background:#1a0a0a; padding:15px; border-radius:12px; border:1px solid #5a1a1a;">
+                    ❌ تعذر الاتصال بـ Firebase
+                    <br><br>
+                    تأكد من:
+                    <br>
+                    1️⃣ تفعيل "Anonymous Auth" في Firebase Console
+                    <br>
+                    2️⃣ اتصال الإنترنت
+                    <br>
+                    <button onclick="location.reload()" style="
+                        background:#c6aa57;
+                        border:0;
+                        border-radius:12px;
+                        padding:10px 25px;
+                        margin-top:15px;
+                        color:#071d18;
+                        font-weight:bold;
+                        cursor:pointer;
+                    ">
+                        إعادة المحاولة
+                    </button>
+                </div>
+            `;
+        }
+    }, 5000);
+}
+
+function listenMessages(){
+    if(stopMessages){
+        stopMessages();
+        stopMessages = null;
+    }
+
+    const messagesRef = query(
+        ref(db, "messages"),
+        orderByChild("createdAt"),
+        limitToLast(100)
+    );
+
+    stopMessages = onValue(messagesRef, snapshot => {
+        const box = document.getElementById("messages");
+        box.innerHTML = `
+            <div class="reminder" style="
+                background:#064b3b;
+                padding:12px;
+                border-radius:12px;
+                margin-bottom:15px;
+                border:1px solid #176653;
+            ">
+                🤍 لا تنسَ قراءة القرآن
+                <br>
+                <span style="font-size:12px; color:#a9c9bd;">
+                    ✅ متصل بـ Firebase
+                </span>
+            </div>
+        `;
+
+        snapshot.forEach(child => {
+            const data = child.val();
+            renderMessage(data);
+        });
+
+        box.scrollTop = box.scrollHeight;
+    }, error => {
+        console.error("Database error:", error);
+        const box = document.getElementById("messages");
+        box.innerHTML = `
+            <div class="reminder" style="color:#ff8585;">
+                ❌ حصل خطأ في الاتصال بقاعدة البيانات
+                <br><br>
+                ${error.message}
+            </div>
+        `;
+    });
+}
+
+function renderMessage(data){
+    const box = document.getElementById("messages");
+    const message = document.createElement("div");
+    const mine = currentUser && data.uid === currentUser.uid;
+
+    message.className = "message " + (mine ? "me" : "other");
+
+    const name = document.createElement("div");
+    name.className = "message-name";
+    name.textContent = mine ? "أنت" : "مستخدم";
+
+    const text = document.createElement("div");
+    text.textContent = data.text || "";
+
+    const time = document.createElement("span");
+    time.className = "message-time";
+    if(typeof data.createdAt === "number"){
+        time.textContent = new Date(data.createdAt).toLocaleTimeString("ar-EG", {
+            hour: "2-digit",
+            minute: "2-digit"
+        });
+    }
+
+    message.appendChild(name);
+    message.appendChild(text);
+    message.appendChild(time);
+    box.appendChild(message);
+}
+
+/* =====================================================
+   SEND MESSAGE
+===================================================== */
+
+document.getElementById("sendButton").addEventListener("click", sendMessage);
+document.getElementById("messageInput").addEventListener("keydown", event => {
+    if(event.key === "Enter"){
+        sendMessage();
+    }
+});
+
+async function sendMessage(){
+    const input = document.getElementById("messageInput");
+    const text = input.value.trim();
+    if(!text) return;
+
+    if(!currentUser){
+        const box = document.getElementById("messages");
+        const msg = document.createElement("div");
+        msg.className = "message other";
+        msg.style.background = "#2c3e50";
+        msg.style.color = "#f1c40f";
+        msg.textContent = "⏳ جاري الاتصال... حاول بعد ثانية";
+        box.appendChild(msg);
+        box.scrollTop = box.scrollHeight;
+        return;
+    }
+
+    try{
+        await push(ref(db, "messages"), {
+            uid: currentUser.uid,
+            text: text,
+            createdAt: serverTimestamp()
+        });
+
+        input.value = "";
+        input.focus();
+
+    } catch(error){
+        console.error(error);
+        alert("تعذر إرسال الرسالة\n\n" + error.message);
+    }
+}
+
+</script>
+
+</body>
+</html>nInput"
+        );
+
+
+    const pin =
+        input.value.trim();
+
+
+    if(
+        pin === "222009"
+    ){
+
+        document
+        .getElementById(
+            "pinModal"
+        )
+        .classList.add(
+            "hidden"
+        );
+
+
+        openChat();
+
+    }
+
+    else{
+
+        document
+        .getElementById(
+            "pinError"
+        )
+        .textContent =
+            "❌ الرقم السري غير صحيح";
+
+
+        input.value = "";
+
+        input.focus();
+
+    }
+
+}
+
+
+/* =====================================================
+   CHAT
+===================================================== */
+
+let stopMessages = null;
+
+
+/* =====================================================
+   OPEN CHAT
+===================================================== */
+
+function openChat() {
+    // إذا كان المستخدم متصل بالفعل
+    if (currentUser) {
+        showPage(document.getElementById("chatPage"));
+        listenMessages();
+        return;
+    }
+
+    // غير متصل: نعرض رسالة انتظار في الشات
+    const box = document.getElementById("messages");
+    box.innerHTML = `
+        <div class="reminder" style="
+            background: #064b3b;
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #176653;
+        ">
+            ⏳ جاري الاتصال بـ Firebase...
+        </div>
+    `;
+    showPage(document.getElementById("chatPage"));
+
+    // ننتظر حتى يتصل المستخدم
+    const waitInterval = setInterval(() => {
+        if (currentUser) {
+            clearInterval(waitInterval);
+            listenMessages();
+        }
+    }, 200);
+
+    // مهلة 5 ثواني
+    setTimeout(() => {
+        clearInterval(waitInterval);
+        if (!currentUser) {
+            const box = document.getElementById("messages");
+            box.innerHTML = `
+                <div class="reminder" style="color:#ff8585; background:#1a0a0a; padding:15px; border-radius:12px; border:1px solid #5a1a1a;">
+                    ❌ تعذر الاتصال بـ Firebase
+                    <br><br>
+                    تأكد من اتصال الإنترنت
+                    <br>
+                    <button onclick="location.reload()" style="
+                        background:#c6aa57;
+                        border:0;
+                        border-radius:12px;
+                        padding:10px 25px;
+                        margin-top:15px;
+                        color:#071d18;
+                        font-weight:bold;
+                        cursor:pointer;
+                    ">
+                        إعادة المحاولة
+                    </button>
+                </div>
+            `;
+        }
+    }, 5000);
+}
+
+
+/* =====================================================
+   READ MESSAGES
+===================================================== */
+
+function listenMessages(){
+
+    if(stopMessages){
+
+        stopMessages();
+
+        stopMessages = null;
+
+    }
+
+
+    const messagesRef =
+        query(
+            ref(
+                db,
+                "messages"
+            ),
+            orderByChild(
+                "createdAt"
+            ),
+            limitToLast(100)
+        );
+
+
+    stopMessages =
+        onValue(
+            messagesRef,
+
+            snapshot => {
+
+                const box =
+                    document.getElementById(
+                        "messages"
+                    );
+
+
+                box.innerHTML = `
+
+                    <div class="reminder" style="
+                        background: #064b3b;
+                        padding: 12px;
+                        border-radius: 12px;
+                        margin-bottom: 15px;
+                        border: 1px solid #176653;
+                    ">
+                        🤍 لا تنسَ قراءة القرآن
+                        <br>
+                        <span style="font-size:12px; color:#a9c9bd;">
+                            ✅ متصل بـ Firebase
+                        </span>
+                    </div>
+
+                `;
+
+
+                snapshot.forEach(
+                    child => {
+
+                        const data =
+                            child.val();
+
+
+                        renderMessage(
+                            data
+                        );
+
+                    }
+                );
+
+
+                box.scrollTop =
+                    box.scrollHeight;
+
+            },
+
+            error => {
+
+                console.error(
+                    "Database error:",
+                    error
+                );
+
+
+                const box =
+                    document.getElementById(
+                        "messages"
+                    );
+
+
+                box.innerHTML = `
+
+                    <div class="reminder" style="color:#ff8585;">
+
+                        ❌ حصل خطأ في الاتصال
+                        بقاعدة البيانات
+
+                        <br><br>
+
+                        ${error.message}
+
+                    </div>
+
+                `;
+
+            }
+        );
+
+}
+
+
+/* =====================================================
+   RENDER MESSAGE
+===================================================== */
+
+function renderMessage(
+    data
+){
+
+    const box =
+        document.getElementById(
+            "messages"
+        );
+
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+
+    const mine =
+        currentUser &&
+        data.uid ===
+        currentUser.uid;
+
+
+    message.className =
+        "message " +
+        (
+            mine
+                ? "me"
+                : "other"
+        );
+
+
+    const name =
+        document.createElement(
+            "div"
+        );
+
+
+    name.className =
+        "message-name";
+
+
+    name.textContent =
+        mine
+            ? "أنت"
+            : "مستخدم";
+
+
+    const text =
+        document.createElement(
+            "div"
+        );
+
+
+    /*
+      textContent وليس innerHTML
+      حتى لا يتم تفسير الرسائل كـ HTML
+    */
+
+    text.textContent =
+        data.text || "";
+
+
+    const time =
+        document.createElement(
+            "span"
+        );
+
+
+    time.className =
+        "message-time";
+
+
+    if(
+        typeof data.createdAt ===
+        "number"
+    ){
+
+        time.textContent =
+            new Date(
+                data.createdAt
+            ).toLocaleTimeString(
+                "ar-EG",
+                {
+                    hour:"2-digit",
+                    minute:"2-digit"
+                }
+            );
+
+    }
+
+
+    message.appendChild(
+        name
+    );
+
+
+    message.appendChild(
+        text
+    );
+
+
+    message.appendChild(
+        time
+    );
+
+
+    box.appendChild(
+        message
+    );
+
+}
+
+
+/* =====================================================
+   SEND MESSAGE
+===================================================== */
+
+document
+.getElementById("sendButton")
+.addEventListener(
+    "click",
+    sendMessage
+);
+
+
+document
+.getElementById("messageInput")
+.addEventListener(
+    "keydown",
+    event => {
+
+        if(
+            event.key === "Enter"
+        ){
+
+            sendMessage();
+
+        }
+
+    }
+);
+
+
+async function sendMessage(){
+
+    const input =
+        document.getElementById(
+            "messageInput"
+        );
+
+
+    const text =
+        input.value.trim();
+
+
+    if(!text)
+        return;
+
+
+    // بدل رسالة التنبيه المنبثق، نضيف رسالة في الشات نفسه
+    if (!currentUser) {
+        const box = document.getElementById("messages");
+        const msg = document.createElement("div");
+        msg.className = "message other";
+        msg.style.background = "#2c3e50";
+        msg.style.color = "#f1c40f";
+        msg.textContent = "⏳ جاري الاتصال... حاول بعد ثانية";
+        box.appendChild(msg);
+        box.scrollTop = box.scrollHeight;
+        return;
+    }
+
+
+    try{
+
+        await push(
+            ref(
+                db,
+                "messages"
+            ),
+            {
+
+                uid:
+                    currentUser.uid,
+
+                text:
+                    text,
+
+                createdAt:
+                    serverTimestamp()
+
+            }
+        );
+
+
+        input.value = "";
+
+        input.focus();
+
+    }
+
+    catch(error){
+
+        console.error(
+            error
+        );
+
+
+        alert(
+            "تعذر إرسال الرسالة\n\n" +
+            error.message
+        );
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
